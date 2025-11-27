@@ -1,0 +1,16 @@
+services:
+  infinity:
+    image: michaelf34/infinity:latest
+    restart: always
+    ports:
+      - 7997:7997
+    volumes:
+      - ./volumes/model:/app/.cache
+    command: ['v2', '--model-id', 'cl-nagoya/ruri-v3-310m', '--model-id', 'cl-nagoya/ruri-v3-reranker-310m']
+    #deploy:
+    #  resources:
+    #    reservations:
+    #      devices:
+    #        - driver: nvidia
+    #          capabilities: [gpu]
+    #          device_ids: [all]
